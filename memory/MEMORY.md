@@ -96,3 +96,4 @@ below.
 - [The Overview shows what needs attention](overview-shows-what-needs-attention.md) — one accounts table plus Needs attention; 75% margin per account, 7-day expiry, top-3 moves; tightest account beside combined capital
 - [Browser URLs never share a setting with server URLs](browser-urls-never-share-a-setting-with-server-urls.md) — a login link for the browser needs its own setting; staging sent a browser to 127.0.0.1
 - [Fundamentals come from filings](fundamentals-come-from-filings.md) — provisional 9 Nov 2026: backfill NSE/BSE XBRL once from the laptop, serve from our own store; Upstox fundamentals only as cross-check
+- [Whole-market Research load](whole-market-research-load.md) — 9 Dec 2026: every NSE mainboard company from 2018 via bulk listings → manifest; park unreadable formats, never store wrong; Phase 0 probe results
