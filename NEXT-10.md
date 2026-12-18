@@ -51,7 +51,7 @@ or Dhan accounts for B.
 | N10 | Groww broker support | `BROKER-EXPANSION-PLAN.md` Phase 4 | L | D | `[-]` on hold (owner, 11 Oct); dossier done |
 | N11 | Payoff: "today" curve (projected P&L), then a days slider | owner request, 10 Oct | M | — | `[x]` all three phases in production, 11 Oct |
 | N12 | Positions margin calculated live | owner, 11 Oct; supersedes the column's risk dependency | S–M | A | `[x]` |
-| N13 | Switch off `raw_capture` | owner, 11 Oct; drops L14 | S | A | `[ ]` |
+| N13 | Switch off `raw_capture` | owner, 11 Oct; drops L14 | S | A | `[~]` in production 18 Dec; one trading day's check left |
 | N14 | Show how to create each broker's API key and secret | owner, 11 Oct; L6 | M | B | `[~]` in production 13 Oct; waits on a friend's walk-through |
 | N15 | Release the 13 Oct usability fixes | usability session, 13 Oct | S | A | `[x]` in production 13 Oct |
 | N16 | The screen after sign-in | usability session, 13 Oct | M | A | `[~]` in production 13 Oct; owner's look at desktop and phone left |
@@ -378,7 +378,16 @@ snapshot holds 11 from 13 Aug; no WARN or ERROR since the deploy.
   `used`, so the shortfall is mostly exposure, which the engine charges at 2% / 3.5% of
   notional. Worth calibrating before friends compare the column with their Alice Blue bill.
 
-## `[ ]` N13 — Switch off `raw_capture`
+## `[~]` N13 — Switch off `raw_capture`
+
+**18 Dec 2026, in production.** Backend `2777873`, frontend `a577d0b` (merges of
+`p0/n13-raw-capture-off`), deployed 14:59 IST. `OnFetchCapture` and `EodCaptureJob` are
+created only with `GB_CAPTURE_ENABLED=true` (default false, unset on the VM); `CaptureSwitchTest`
+pins it; gate 824 run, 0 failures. Privacy and terms no longer claim portfolio history is kept
+(effective date and terms version unchanged). Production rows deleted with the owner's go-ahead,
+all the owner's two accounts: `raw_capture` 2,831, `capture_run` 402, `margin_snapshot` 950,
+`position_snapshot` 48 (`holding_snapshot` was empty). `spot_snapshot` (416 index spots, no
+writer) left. **Left:** after the next trading day, `raw_capture` and `capture_run` still 0.
 
 **Owner, 11 Oct 2026** (`memory/launch-scope-is-live-data-only.md`). Two writers fill it:
 `OnFetchCapture` (every user's portfolio, throttled to one row per connection and kind per 15
