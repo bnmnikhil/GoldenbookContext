@@ -77,6 +77,10 @@ line, no what-if bar) in production; P2 (full company names) open; see the secti
 The Strategy Builder gaps section (22 Oct) is merged in from `docs/close-22-oct` with this update.
 **Next:** N13.
 
+**18 Dec 2026:** N13 in production (one trading day's check left). Owner made Research the launch
+product: public teaser pages, Nifty 50 first (`research/LAUNCH-PLAN.md`). Teaser pages built on
+`research/public-teaser` in both repos, not merged; switched off until AN-02 clears. No outside users yet.
+
 **4 Nov 2026:** status, so the next session starts fresh.
 
 - **In production** (backend `main` `164e7fc`, frontend `main` `e4f4d39`, backend up 11:07 IST):
